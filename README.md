@@ -6,7 +6,6 @@ Built as a hands-on exercise in **prompt engineering** and **structured outputs*
 
 ## What's interesting here
 
-Most of the work isn't the API call — it's everything around it:
 
 - **One Zod schema is the single source of truth.** It types the application, and it's converted at runtime into a provider-safe strict JSON Schema (`toStrictJsonSchema`) for the vendors' structured-output modes. No second, hand-maintained copy of the shape.
 - **Providers sit behind one interface.** OpenAI and Anthropic both implement `LLMProvider` and return a neutral `{ usage, outcome }` envelope, where `outcome` is a discriminated union of `content` / `refusal` / `incomplete`. Vendor quirks (Anthropic's top-level `system`, required `max_tokens`, differing `stop_reason` values, JSON Schema keywords each vendor rejects) are absorbed in the adapter, so nothing above it knows which vendor ran.
